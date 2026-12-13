@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{locale}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} · sacrodata</title>
+  <meta name="description" content="{{summary}}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{root}}assets/favicon.svg">
+  {{alternates}}
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+    } catch {}
+    document.documentElement.classList.add('js')
+  </script>
+  <link rel="preload" href="{{root}}assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{root}}assets/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{root}}assets/site.css">
+  <script defer src="{{root}}assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">{{text:skipToContent}}</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{base}}index.html" aria-label="{{text:home}}">
+        <span class="mark" aria-hidden="true"></span>
+        <span>sacro<strong>data</strong></span>
+      </a>
+      <button class="icon-button menu" aria-label="{{text:menu}}" aria-expanded="false" aria-controls="nav">
+        {{icon:menu}}{{icon:x}}
+      </button>
+      <nav id="nav" aria-label="{{text:mainNavigation}}">{{nav}}</nav>
+      <details class="languages">
+        <summary aria-label="{{text:chooseLanguage}} · {{text:language}}" title="{{text:chooseLanguage}}">
+          {{icon:globe}} {{code}} {{icon:chevron-down}}
+        </summary>
+        <div class="language-options">{{languageLinks}}</div>
+      </details>
+      <button class="icon-button theme" hidden aria-label="{{text:toggleTheme}}" title="{{text:toggleTheme}}"
+              data-light-label="{{text:useLightTheme}}" data-dark-label="{{text:useDarkTheme}}">
+        {{icon:moon}}{{icon:sun}}
+      </button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    {{content}}
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span class="brand">sacro<strong>data</strong></span>
+      <a href="https://github.com/x41576/sacrodata">{{icon:github}} GitHub</a>
+      <a href="#top">{{text:backToTop}} {{icon:arrow-up}}</a>
+    </div>
+  </footer>
+</body>
+</html>

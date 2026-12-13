@@ -1,0 +1,62 @@
+<section class="intro" aria-labelledby="title">
+  <div>
+    <h1 id="title">{{text:archiveTitle}}</h1>
+    <p>{{text:description}}</p>
+  </div>
+  <div class="arcade" aria-hidden="true">{{arches}}</div>
+</section>
+
+<search hidden>
+  <form id="search-form" autocomplete="off">
+    <div class="search-row">
+      <div class="field">
+        {{icon:search}}
+        <input type="search" id="query" aria-label="{{text:searchLabel}}" placeholder="{{text:searchPlaceholder}}" aria-keyshortcuts="/">
+        <kbd aria-hidden="true">/</kbd>
+        <button type="button" id="clear-search" class="icon-button" aria-label="{{text:clearSearch}}" hidden>{{icon:x}}</button>
+      </div>
+      <button type="button" class="filters-button" aria-expanded="false" aria-controls="filters">
+        {{icon:sliders-horizontal}} <span>{{text:filters}}</span>
+      </button>
+    </div>
+    <div id="filters" hidden>
+      <label>{{text:origin}}<select name="origin"><option value="">{{text:allOrigins}}</option>{{originOptions}}</select></label>
+      <label>{{text:category}}<select name="category"><option value="">{{text:allCategories}}</option></select></label>
+      <label>{{text:state}}<select name="state"><option value="">{{text:allStates}}</option></select></label>
+      <label>{{text:publicationYear}}<select name="year"><option value="">{{text:allYears}}</option></select></label>
+      <button type="button" class="reset" disabled>{{text:clearFilters}}</button>
+    </div>
+  </form>
+</search>
+
+<section class="archive" aria-label="{{text:casesLabel}}">
+  <div class="toolbar">
+    <span id="total" role="status" data-zero="{{text:zeroCases}}" data-singular="{{text:caseSingular}}" data-plural="{{text:casePlural}}">{{total}}</span>
+    <div class="tools" hidden>
+      <label class="sort">
+        <select id="order" aria-label="{{text:sortCases}}">
+          <option value="newest">{{text:newest}}</option>
+          <option value="oldest">{{text:oldest}}</option>
+          <option value="title">{{text:titleOrder}}</option>
+        </select>
+        {{icon:chevron-down}}
+      </label>
+      <div role="group" class="views" aria-label="{{text:view}}">
+        <button type="button" data-view="grid" class="icon-button" aria-pressed="true" aria-label="{{text:showGrid}}" title="{{text:grid}}">{{icon:layout-grid}}</button>
+        <button type="button" data-view="list" class="icon-button" aria-pressed="false" aria-label="{{text:showList}}" title="{{text:list}}">{{icon:list}}</button>
+      </div>
+    </div>
+  </div>
+  <div id="cases">{{cases}}</div>
+  <div class="empty" id="empty" {{hidden}}>
+    <span>{{icon:folder-open}}</span>
+    <h2>{{text:emptyTitle}}</h2>
+    <p>{{text:emptyMessage}}</p>
+  </div>
+  <div class="empty" id="no-results" hidden>
+    <span>{{icon:search-x}}</span>
+    <h2>{{text:noResultsTitle}}</h2>
+    <p>{{text:noResultsMessage}}</p>
+    <button class="reset" type="button">{{text:resetSearch}}</button>
+  </div>
+</section>
